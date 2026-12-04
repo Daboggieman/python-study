@@ -257,7 +257,6 @@ You've got this lesson if you can answer these without scrolling up:
 ## 📚 Resources
 
 - **W3Schools:** [SQL Tutorial](https://www.w3schools.com/sql/) — the grammar itself
-- **YouTube:** [Fireship — SQL Explained in 100 Seconds](https://www.youtube.com/watch?v=5hr6oL8mn8s) — the map of Part 4 in under two minutes
 - **YouTube:** [Fireship — 7 Database Paradigms](https://www.youtube.com/watch?v=W2Z7GCL2f64) — the best 10-minute tour of the Part 2 landscape
 - **Article:** [SQLite — Most Widely Deployed Database](https://www.sqlite.org/mostdeployed.html) — why "embedded" is everywhere
 - **Docs:** [Python `sqlite3` module](https://docs.python.org/3/library/sqlite3.html) — skim now, live here for lessons 02–06

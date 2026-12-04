@@ -42,7 +42,7 @@ conn.close()
 | **`conn`** (a `Connection`) | The open link between your program and the database file | The data itself |
 | **Cursor** (what `conn.execute` hands back) | A moving pointer over one query's results | The link to the file |
 
-You never "open a table" or "load the data" — a database is not a file format you parse. You hold one connection and *state facts and questions*; the engine does the reading and writing on disk. Closing the connection is how you say "done" — and in real code you will usually do it with a context manager, which lesson 06 covers properly (and it does something subtler than closing — **Predict:** what might a `with conn:` block do that `conn.close()` doesn't? Answer at the end of Part 6).
+You never "open a table" or "load the data" — a database is not a file format you parse. You hold one connection and *state facts and questions*; the engine does the reading and writing on disk. Closing the connection is how you say "done" — and in real code you will usually wrap it in a context manager instead, which lesson 06 covers properly (and `with conn:` does something subtler than closing — **Predict:** what might a `with conn:` block do that `conn.close()` doesn't? Lesson 06 answers it).
 
 ### 1.1 The database file, on disk
 
