@@ -75,7 +75,7 @@ conn.commit()
 print(conn.execute("SELECT COUNT(*) FROM users").fetchone()[0])   # 6
 ```
 
-`executemany` takes the SQL **once** and the list of parameter-tuples — one round trip, one statement prepared. It is the difference between a loop that executes 3,000 inserts and one call: the loop re-parses the SQL every iteration; `executemany` does not. For bulk loading (CSV imports, lesson 12's capstone) this is the tool.
+`executemany` takes the SQL **once** and the list of parameter-tuples — one round trip, one statement prepared. It is the difference between a loop that executes 3,000 inserts and one call: the loop re-parses the SQL every iteration; `executemany` does not. For bulk loading (CSV imports — `RESOURCES/sql_cheatsheet.md` §54 has the worked recipe) this is the tool.
 
 **Predict:** what happens if one of the tuples in `people` has the wrong number of values — say two values where the INSERT needs three?
 *(Answer at the end, with Part 6.)*

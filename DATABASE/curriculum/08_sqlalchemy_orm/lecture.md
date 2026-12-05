@@ -14,7 +14,7 @@ After lessons 02–06 you can write SQL from Python by hand. So why does the Pyt
 1. **The DSN/parameter/dialect puzzle multiplies.** `?` with sqlite3, `%s` with psycopg, `$1` with asyncpg; `"INSERT ... RETURNING"` everywhere-but-MySQL; boolean handling per engine. SQLAlchemy puts one vocabulary over every engine.
 2. **Hand-built repositories repeat themselves.** Every table needs insert/read/update/delete boilerplate; every relationship needs the join written by hand. The ORM generates that layer from *class definitions* — your tables become Python classes, your rows become objects.
 
-The cost, stated honestly: the ORM hides SQL, and hidden SQL is how N+1 queries (one query per row of a list — lesson 09's observability section shows the detector) sneak into production. The professional posture: **learn SQL first (you did), then use the ORM — and keep `EXPLAIN`/raw SQL in your toolkit for when the generated query is wrong.**
+The cost, stated honestly: the ORM hides SQL, and hidden SQL is how N+1 queries (one query per row of a list — `RESOURCES/sql_cheatsheet.md` §31/§53 shows the detector) sneak into production. The professional posture: **learn SQL first (you did), then use the ORM — and keep `EXPLAIN`/raw SQL in your toolkit for when the generated query is wrong.**
 
 ---
 

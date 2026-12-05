@@ -226,10 +226,8 @@ print([r["username"] for r in rows])     # ['dee']
 
 4. ```python
    # same seed
-   try:
-       rows = conn.execute("SELECT name, COUNT(*) FROM posts GROUP BY author_id").fetchall()
-   except Exception as e:
-       print(type(e).__name__, e)
+   rows = conn.execute("SELECT title, COUNT(*) FROM posts GROUP BY author_id").fetchall()
+   print(rows)
    ```
    *(Does SQLite refuse, or quietly answer something meaningless?)*
 
@@ -239,7 +237,7 @@ print([r["username"] for r in rows])     # ['dee']
 1. `[('ana', 2), ('bo', 0)]`. `COUNT(p.id)` counts non-NULL joined values: ana 2, bo 0. `COUNT(*)` would count bo's one all-NULL row and say **1** — the classic lie (Part 2.1).
 2. `[('bo',)]` — the anti-join: the user whose pairing produced nothing. `p.id IS NULL` is only true where no post matched.
 3. `[(1, 800), (2, 300)]` — one row per group. (Author 1 has two posts: 500+300=800.) The shape is always (group key, aggregates) — one row per group.
-4. **No exception** — SQLite quietly returns `[(  'ana', 2)]`-shaped nonsense: it picks an arbitrary `name` from the group. PostgreSQL raises `column must appear in the GROUP BY clause`. SQLite's silence is why the rule matters more here: the engine won't catch it, so you must.
+4. **No exception** — SQLite quietly returns `[('Learning SQL', 2)]`: an arbitrary `title` from the group of two, next to the group's count. PostgreSQL raises `column must appear in the GROUP BY clause`. SQLite's silence is why the rule matters more here: the engine won't catch it, so you must.
 
 </details>
 

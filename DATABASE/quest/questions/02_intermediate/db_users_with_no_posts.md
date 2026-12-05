@@ -30,5 +30,5 @@ print(users_without_posts(conn))
 
 And its output :
 ```text
-['dee']
+['bodhi', 'dee']
 ```
