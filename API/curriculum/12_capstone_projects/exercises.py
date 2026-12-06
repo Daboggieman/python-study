@@ -61,6 +61,8 @@ def call(method, path, body=None):
     except urllib.error.HTTPError as e:
         raw = e.read()
         return e.code, (json.loads(raw) if raw else None)
+    except (ConnectionError, OSError):        # starter: do_* TODOs send nothing yet
+        return "no response (TODO not implemented)", None
 
 
 if __name__ == "__main__":
